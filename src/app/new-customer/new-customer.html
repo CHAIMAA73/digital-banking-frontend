@@ -1,0 +1,84 @@
+<div class="container mt-3">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card">
+
+        <div class="card-header bg-dark text-white">
+          <h4><i class="bi bi-person-plus"></i> New Customer</h4>
+        </div>
+
+        <div class="card-body">
+          <form [formGroup]="newCustomerFormGroup"
+                (ngSubmit)="handleSaveCustomer()">
+
+            <!-- Name -->
+            <div class="mb-3">
+              <label class="form-label">Name</label>
+              <input type="text"
+                     formControlName="name"
+                     class="form-control"
+                     [ngClass]="{
+                       'is-invalid': newCustomerFormGroup.get('name')?.invalid
+                                  && newCustomerFormGroup.get('name')?.touched
+                     }"
+                     placeholder="Enter name">
+
+              <!-- Errors Name -->
+              <div class="invalid-feedback"
+                   *ngIf="newCustomerFormGroup.get('name')?.hasError('required')
+                       && newCustomerFormGroup.get('name')?.touched">
+                Name is required
+              </div>
+              <div class="invalid-feedback"
+                   *ngIf="newCustomerFormGroup.get('name')?.hasError('minlength')
+                       && newCustomerFormGroup.get('name')?.touched">
+                Name must be at least 4 characters
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email"
+                     formControlName="email"
+                     class="form-control"
+                     [ngClass]="{
+                       'is-invalid': newCustomerFormGroup.get('email')?.invalid
+                                  && newCustomerFormGroup.get('email')?.touched
+                     }"
+                     placeholder="Enter email">
+
+              <!-- Errors Email -->
+              <div class="invalid-feedback"
+                   *ngIf="newCustomerFormGroup.get('email')?.hasError('required')
+                       && newCustomerFormGroup.get('email')?.touched">
+                Email is required
+              </div>
+              <div class="invalid-feedback"
+                   *ngIf="newCustomerFormGroup.get('email')?.hasError('email')
+                       && newCustomerFormGroup.get('email')?.touched">
+                Invalid email format
+              </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-flex justify-content-between">
+              <button type="submit"
+                      [disabled]="newCustomerFormGroup.invalid"
+                      class="btn btn-success">
+                <i class="bi bi-check-circle"></i> Save
+              </button>
+              <button type="button"
+                      (click)="handleCancel()"
+                      class="btn btn-secondary">
+                <i class="bi bi-x-circle"></i> Cancel
+              </button>
+            </div>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
